@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاختبار الشامل - 60 سؤال</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", "Arial", sans-serif;
+    background: linear-gradient(135deg, #1F2A44 0%, #2F7D6D 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #222;
+    direction: rtl;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #1F2A44 0%, #2F7D6D 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header .subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* TIMER */
+.timer-bar {
+    position: sticky;
+    top: 0;
+    background: white;
+    border-bottom: 2px solid #e5e7eb;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #1F2A44;
+}
+
+.timer-icon {
+    font-size: 24px;
+}
+
+.timer.warning { color: #f59e0b; }
+.timer.danger { color: #ef4444; animation: pulse 1s infinite; }
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.progress-info {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* WELCOME SCREEN */
+.welcome {
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.welcome h2 {
+    color: #1F2A44;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.welcome-info {
+    background: #FFF8E1;
+    border-right: 4px solid #FFC107;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: right;
+    line-height: 2;
+}
+
+.welcome-info ul {
+    list-style: none;
+    padding-right: 10px;
+}
+
+.welcome-info li {
+    margin: 8px 0;
+    padding-right: 25px;
+    position: relative;
+}
+
+.welcome-info li::before {
+    content: "✓";
+    position: absolute;
+    right: 0;
+    color: #2F7D6D;
+    font-weight: bold;
+}
+
+.start-btn, .submit-btn, .restart-btn {
+    background: linear-gradient(135deg, #2F7D6D 0%, #1F2A44 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.start-btn:hover, .submit-btn:hover, .restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(31, 42, 68, 0.3);
+}
+
+/* QUIZ AREA */
+.quiz-area {
+    padding: 30px;
+    display: none;
+}
+
+.section-header {
+    background: #2F7D6D;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 25px 0 15px 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.section-header:first-child { margin-top: 0; }
+
+.question {
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 12px 0;
+    border-right: 4px solid #2F7D6D;
+}
+
+.q-num {
+    color: #2F7D6D;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.q-text {
+    font-size: 17px;
+    color: #1F2A44;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.option {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.option:hover {
+    border-color: #2F7D6D;
+    background: #f0fdf4;
+}
+
+.option.selected {
+    border-color: #2F7D6D;
+    background: #d1fae5;
+}
+
+.option input[type="radio"] {
+    accent-color: #2F7D6D;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+.option-letter {
+    font-weight: bold;
+    color: #2F7D6D;
+}
+
+/* SUBMIT */
+.submit-section {
+    text-align: center;
+    padding: 30px;
+    background: #f9fafb;
+    border-top: 2px solid #e5e7eb;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+/* RESULTS */
+.results {
+    padding: 30px;
+    display: none;
+}
+
+.score-card {
+    background: linear-gradient(135deg, #1F2A44 0%, #2F7D6D 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.score-percentage {
+    font-size: 60px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.score-detail {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.score-message {
+    font-size: 20px;
+    margin-top: 15px;
+    padding: 10px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+.review-section h3 {
+    color: #1F2A44;
+    margin: 20px 0 15px;
+    border-bottom: 2px solid #2F7D6D;
+    padding-bottom: 8px;
+}
+
+.review-question {
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+    border-right: 4px solid #2F7D6D;
+}
+
+.review-question.wrong {
+    border-right-color: #ef4444;
+    background: #fef2f2;
+}
+
+.review-question.correct {
+    border-right-color: #10b981;
+    background: #f0fdf4;
+}
+
+.review-question.unanswered {
+    border-right-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.review-answer {
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.your-answer { color: #6b7280; }
+.correct-answer { color: #10b981; font-weight: bold; }
+.wrong-answer { color: #ef4444; font-weight: bold; }
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 2px solid #2F7D6D;
+    background: white;
+    color: #2F7D6D;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.filter-btn.active {
+    background: #2F7D6D;
+    color: white;
+}
+
+.confirm-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.confirm-modal.show { display: flex; }
+
+.confirm-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 400px;
+    text-align: center;
+}
+
+.confirm-box h3 { color: #1F2A44; margin-bottom: 15px; }
+.confirm-box p { color: #6b7280; margin-bottom: 20px; }
+
+.confirm-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-yes {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-no {
+    background: #e5e7eb;
+    color: #1F2A44;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+@media (max-width: 600px) {
+    .header h1 { font-size: 22px; }
+    .timer-bar { padding: 12px 15px; flex-direction: column; gap: 5px; }
+    .quiz-area, .welcome, .results { padding: 20px 15px; }
+    .q-text { font-size: 15px; }
+    .option { font-size: 14px; padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>📝 الاختبار الشامل</h1>
+        <div class="subtitle">Comprehensive Arabic Quiz • 60 Questions • 1 Hour</div>
+    </div>
+
+    <!-- WELCOME SCREEN -->
+    <div class="welcome" id="welcomeScreen">
+        <h2>أهلاً وسهلاً! 🎯</h2>
+        <p style="color: #6b7280; margin: 15px 0;">Welcome! This quiz covers 4 chapters from your Arabic textbook.</p>
+
+        <div class="welcome-info">
+            <strong>📚 Chapters Covered:</strong>
+            <ul>
+                <li>🛫 مطار الكويت + 🏪 سوق المباركية (15 questions)</li>
+                <li>👨‍👩‍👧 الأسرة - The Family (18 questions)</li>
+                <li>🏥 مستشفى مبارك - Mubarak Hospital (15 questions)</li>
+                <li>🔄 معاني الكلمات - Vocabulary review (12 questions)</li>
+            </ul>
+        </div>
+
+        <div class="welcome-info" style="background: #FEE2E2; border-right-color: #ef4444;">
+            <strong>⏰ Important:</strong>
+            <ul style="list-style: none; padding-right: 10px;">
+                <li style="position: relative; padding-right: 25px; margin: 8px 0;">
+                    <span style="position: absolute; right: 0;">⏱️</span> You have <strong>1 hour</strong> to complete the quiz
+                </li>
+                <li style="position: relative; padding-right: 25px; margin: 8px 0;">
+                    <span style="position: absolute; right: 0;">📤</span> Quiz will <strong>auto-submit</strong> when time runs out
+                </li>
+                <li style="position: relative; padding-right: 25px; margin: 8px 0;">
+                    <span style="position: absolute; right: 0;">✅</span> You'll see your score and corrections at the end
+                </li>
+                <li style="position: relative; padding-right: 25px; margin: 8px 0;">
+                    <span style="position: absolute; right: 0;">🔄</span> You can retake it anytime
+                </li>
+            </ul>
+        </div>
+
+        <button class="start-btn" onclick="startQuiz()">ابدأ الاختبار 🚀 Start Quiz</button>
+    </div>
+
+    <!-- QUIZ AREA -->
+    <div class="quiz-area" id="quizArea">
+        <!-- Timer Bar -->
+        <div class="timer-bar">
+            <div class="timer" id="timer">
+                <span class="timer-icon">⏱️</span>
+                <span id="timeDisplay">60:00</span>
+            </div>
+            <div class="progress-info">
+                <span id="answeredCount">0</span> / 60 answered
+            </div>
+        </div>
+
+        <!-- Questions will be inserted here -->
+        <div id="questionsContainer"></div>
+
+        <!-- Submit Button -->
+        <div class="submit-section">
+            <button class="submit-btn" onclick="confirmSubmit()">إرسال الاختبار 📤 Submit Quiz</button>
+        </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div class="results" id="resultsScreen">
+        <div class="score-card">
+            <div style="font-size: 18px;">نتيجتك / Your Score</div>
+            <div class="score-percentage" id="scorePercentage">0%</div>
+            <div class="score-detail">
+                <span id="scoreCorrect">0</span> صحيحة / correct out of <span id="scoreTotal">60</span>
+            </div>
+            <div class="score-message" id="scoreMessage">🎯</div>
+        </div>
+
+        <div class="review-section">
+            <h3>📋 مراجعة الإجابات / Answer Review</h3>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterReview('all', this)">الكل / All</button>
+                <button class="filter-btn" onclick="filterReview('wrong', this)">الخطأ / Wrong ❌</button>
+                <button class="filter-btn" onclick="filterReview('correct', this)">الصحيح / Correct ✅</button>
+                <button class="filter-btn" onclick="filterReview('unanswered', this)">بدون إجابة / Skipped ⚠️</button>
+            </div>
+
+            <div id="reviewContainer"></div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="restart-btn" onclick="restartQuiz()">🔄 إعادة الاختبار / Retake Quiz</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="confirm-modal" id="confirmModal">
+    <div class="confirm-box">
+        <h3>تأكيد الإرسال؟</h3>
+        <p>Are you sure you want to submit? <span id="unansweredWarning"></span></p>
+        <div class="confirm-buttons">
+            <button class="btn-yes" onclick="submitQuiz()">نعم / Yes</button>
+            <button class="btn-no" onclick="closeConfirm()">لا / No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// QUIZ DATA
+const quizData = [
+    {
+        section: "🛫 الجزء الأول: مطار الكويت + 🏪 سوق المباركية",
+        questions: [
+            { q: "سوق المباركية من ........ الكويت الشهيرة.", options: ["مدن", "معالم", "شوارع", "مدارس"], correct: 1 },
+            { q: "الطائرة وسيلة نقل ........", options: ["برية", "بحرية", "جوية", "صحراوية"], correct: 2 },
+            { q: "المباركية سوق ........ في الكويت.", options: ["جديد", "صغير", "قديم", "فارغ"], correct: 2 },
+            { q: "يستقبل المطار ........ من جميع أنحاء العالم.", options: ["السيارات", "المسافرين", "الكتب", "الخضار"], correct: 1 },
+            { q: "يبيع التجار في السوق ........ كثيرة.", options: ["كتب", "بضائع", "سيارات", "طائرات"], correct: 1 },
+            { q: "قائد الطائرة يسمى ........", options: ["السائق", "الطيار", "الربان", "المهندس"], correct: 1 },
+            { q: "نشرب القهوة في ........", options: ["المسجد", "المقهى", "المتجر", "المدرسة"], correct: 1 },
+            { q: "المضيفة تقدم ........ للمسافرين.", options: ["الكتب", "الطعام", "المال", "الملابس"], correct: 1 },
+            { q: "أتناول وجبة ........ في الصباح.", options: ["العشاء", "الإفطار", "الغداء", "السحور"], correct: 1 },
+            { q: "الخضار في السوق ........", options: ["قديم", "فاسد", "طازج", "جاف"], correct: 2 },
+            { q: "هبطت الطائرة في ........", options: ["البحر", "المطار", "الصحراء", "السوق"], correct: 1 },
+            { q: "السمك في السوق ........", options: ["ميت", "حي", "جاف", "محروق"], correct: 1 },
+            { q: "الصياد يصطاد السمك في ........", options: ["الصحراء", "الجبل", "البحر", "الحديقة"], correct: 2 },
+            { q: "الكويت دولة ........", options: ["أوروبية", "أفريقية", "عربية إسلامية", "آسيوية فقط"], correct: 2 },
+            { q: "ركب الصياد ........ الكبير.", options: ["السيارة", "القارب", "الطائرة", "الدراجة"], correct: 1 }
+        ]
+    },
+    {
+        section: "👨‍👩‍👧 الجزء الثاني: الأسرة",
+        questions: [
+            { q: "تنتمي فاتن إلى أسرة ........", options: ["كبيرة", "صغيرة", "فقيرة", "بعيدة"], correct: 1 },
+            { q: "تعيش هذه الأسرة في ........", options: ["القرية", "العاصمة", "الصحراء", "المطار"], correct: 1 },
+            { q: "قاسم هو ........ الأسرة.", options: ["ابن", "صديق", "رب", "جار"], correct: 2 },
+            { q: "يقول قاسم: نحن أسرة ........", options: ["متفرقة", "كبيرة", "مترابطة", "فقيرة"], correct: 2 },
+            { q: "طارق هو الابن ........ في العائلة.", options: ["الأصغر", "الأكبر", "الأوسط", "الوحيد"], correct: 1 },
+            { q: "يعمل طارق ........ في المدينة الصناعية.", options: ["طبيبا", "معلما", "ميكانيكيا", "مهندسا"], correct: 2 },
+            { q: "له صديق يعمل في ........", options: ["القاهرة", "لندن", "الرياض", "دبي"], correct: 1 },
+            { q: "فاتن طالبة ........", options: ["ثانوية", "ابتدائية", "جامعية", "متوسطة"], correct: 2 },
+            { q: "تدرس فاتن مادة ........", options: ["العلوم", "الفنون الجميلة", "الرياضيات", "التاريخ"], correct: 1 },
+            { q: "أسماء صديقتي فاتن:", options: ["سارة وفاطمة", "نور ومنى", "ليلى وهدى", "عائشة وزينب"], correct: 1 },
+            { q: "تتمنى فاتن أن تحصل على تقدير ........", options: ["جيد", "مقبول", "الامتياز", "ضعيف"], correct: 2 },
+            { q: "نوال ........ البيت.", options: ["ربة", "جارة", "ضيفة", "خادمة"], correct: 0 },
+            { q: "تقوم نوال ........ الطعام.", options: ["بأكل", "ببيع", "بطهو", "برمي"], correct: 2 },
+            { q: "تساعدها فاتن في كي ........", options: ["السيارة", "الطعام", "الملابس", "الكتب"], correct: 2 },
+            { q: "يخططون لرحلة خلال عطلة ........", options: ["الشتاء", "الربيع", "الصيف", "الخريف"], correct: 2 },
+            { q: "تمتلك الأسرة ........ كبيرا.", options: ["منزلا", "بستانا", "مطعما", "مكتبا"], correct: 1 },
+            { q: "يجتمع أفراد الأسرة في الفناء ........", options: ["صباحا", "ظهرا", "مساء", "ليلا"], correct: 2 },
+            { q: "يشربون الشاي و ........ والعصير.", options: ["الماء", "الحليب", "القهوة", "العسل"], correct: 2 }
+        ]
+    },
+    {
+        section: "🏥 الجزء الثالث: مستشفى مبارك",
+        questions: [
+            { q: "قاسم مهندس ........", options: ["طبيب", "ميكانيكي", "مسعف", "معلم"], correct: 1 },
+            { q: "يعمل قاسم في ........", options: ["ورشته الخاصة", "المدرسة", "المستشفى", "المطار"], correct: 0 },
+            { q: "قاسم متخصص في ........", options: ["إصلاح الطائرات", "إصلاح السيارات", "إصلاح الكتب", "إصلاح البيوت"], correct: 1 },
+            { q: "كامل هو الابن ........ لقاسم.", options: ["الأصغر", "الأوسط", "الأكبر", "الوحيد"], correct: 0 },
+            { q: "كان كامل ........ من الورشة.", options: ["داخل", "قريبا", "بعيدا عن", "فوق"], correct: 1 },
+            { q: "ما سبب سقوط كامل على الأرض؟", options: ["دفعه أحدهم", "انزلقت قدمه", "كان يجري", "شعر بالنعاس"], correct: 1 },
+            { q: "سمع قاسم ........ ولده كامل.", options: ["صراخ", "ضحك", "كلام", "غناء"], correct: 0 },
+            { q: "لماذا كان كامل يصرخ؟", options: ["من الجوع", "من الألم", "من الخوف", "من الفرح"], correct: 1 },
+            { q: "ماذا فعل قاسم حين رأى ولده ممددا؟", options: ["اتصل بصديق", "طلب الإسعاف", "ذهب إلى البيت", "تركه"], correct: 1 },
+            { q: "وصلت سيارة الإسعاف بعد ........", options: ["ثوان", "دقائق", "ساعات", "أيام"], correct: 1 },
+            { q: "أين مكان الألم عند كامل؟", options: ["رأسه", "أسفل ظهره", "يده", "عنقه"], correct: 1 },
+            { q: "لم يستطع كامل تحريك ........", options: ["رأسه", "يديه", "رجليه", "أصابعه"], correct: 2 },
+            { q: "ركب قاسم ........", options: ["سيارة الإسعاف", "سيارته الخاصة", "سيارة أجرة", "دراجة"], correct: 1 },
+            { q: "أين ستنقل سيارة الإسعاف كاملا؟", options: ["إلى البيت", "إلى المستشفى", "إلى المدرسة", "إلى الورشة"], correct: 1 },
+            { q: "اسم المستشفى المذكور في القصة:", options: ["مستشفى مبارك", "مستشفى الأمل", "مستشفى الجابر", "مستشفى الصباح"], correct: 0 }
+        ]
+    },
+    {
+        section: "🔄 الجزء الرابع: مراجعة شاملة (معاني الكلمات)",
+        questions: [
+            { q: "معنى \"الورشة\" مكان لـ ........ السيارات.", options: ["بيع", "إصلاح", "عرض", "غسيل"], correct: 1 },
+            { q: "معنى \"سقط\":", options: ["وقع", "جلس", "وقف", "قفز"], correct: 0 },
+            { q: "معنى \"يصرخ\":", options: ["يبكي", "يتكلم", "يصيح", "يضحك"], correct: 2 },
+            { q: "معنى \"المسعف\":", options: ["الطبيب", "رجل الإسعاف", "الممرض", "المعلم"], correct: 1 },
+            { q: "معنى \"فجأة\":", options: ["ببطء", "بسرعة وبدون توقع", "بهدوء", "بحذر"], correct: 1 },
+            { q: "معنى \"ممدد\":", options: ["واقف", "جالس", "مستلق", "راكض"], correct: 2 },
+            { q: "معنى \"اقترب\":", options: ["ابتعد", "دنا منه", "جلس", "رجع"], correct: 1 },
+            { q: "معنى \"الألم\":", options: ["الوجع", "الفرح", "القلم", "النوم"], correct: 0 },
+            { q: "\"ربة البيت\" تعني:", options: ["ضيفة البيت", "سيدة البيت", "جارة البيت", "خادمة البيت"], correct: 1 },
+            { q: "\"العاصمة\" تعني:", options: ["قرية صغيرة", "المدينة الكبيرة للدولة", "جزيرة بعيدة", "صحراء"], correct: 1 },
+            { q: "\"البستان\" مكان فيه ........", options: ["سيارات", "أشجار وفواكه", "كتب", "طائرات"], correct: 1 },
+            { q: "\"مترابطة\" تعني الأسرة:", options: ["متفرقة وبعيدة", "متحدة ومتعاونة", "فقيرة", "صغيرة العدد"], correct: 1 }
+        ]
+    }
+];
+
+// STATE
+let timerInterval;
+let timeRemaining = 3600; // 1 hour in seconds
+let userAnswers = {};
+let totalQuestions = 0;
+
+// Count total questions
+quizData.forEach(section => totalQuestions += section.questions.length);
+
+// START QUIZ
+function startQuiz() {
+    document.getElementById('welcomeScreen').style.display = 'none';
+    document.getElementById('quizArea').style.display = 'block';
+    renderQuestions();
+    startTimer();
+    window.scrollTo(0, 0);
+}
+
+// RENDER QUESTIONS
+function renderQuestions() {
+    const container = document.getElementById('questionsContainer');
+    let html = '';
+    let qNumber = 1;
+
+    quizData.forEach((section) => {
+        html += `<div class="section-header">${section.section}</div>`;
+        section.questions.forEach((question) => {
+            const qIndex = qNumber - 1;
+            html += `
+                <div class="question" id="q${qIndex}">
+                    <div class="q-num">سؤال ${qNumber} / Question ${qNumber}</div>
+                    <div class="q-text">${question.q}</div>
+                    <div class="options">
+                        ${question.options.map((opt, i) => `
+                            <label class="option" onclick="selectOption(${qIndex}, ${i})">
+                                <input type="radio" name="q${qIndex}" value="${i}">
+                                <span class="option-letter">${['أ', 'ب', 'ج', 'د'][i]})</span>
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            qNumber++;
+        });
+    });
+
+    container.innerHTML = html;
+}
+
+// SELECT OPTION
+function selectOption(qIndex, optIndex) {
+    userAnswers[qIndex] = optIndex;
+
+    // Visual update
+    const question = document.getElementById(`q${qIndex}`);
+    question.querySelectorAll('.option').forEach((opt, i) => {
+        opt.classList.toggle('selected', i === optIndex);
+        opt.querySelector('input').checked = (i === optIndex);
+    });
+
+    // Update count
+    document.getElementById('answeredCount').textContent = Object.keys(userAnswers).length;
+}
+
+// TIMER
+function startTimer() {
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+
+        if (timeRemaining <= 0) {
+            clearInterval(timerInterval);
+            alert('⏰ انتهى الوقت! Time is up! Submitting your quiz...');
+            submitQuiz();
+        }
+    }, 1000);
+}
+
+function updTimerClass() {
+    const timer = document.getElementById('timer');
+    timer.classList.remove('warning', 'danger');
+    if (timeRemaining <= 60) timer.classList.add('danger');
+    else if (timeRemaining <= 300) timer.classList.add('warning');
+}
+
+function updateTimerDisplay() {
+    const minutes = Math.floor(timeRemaining / 60);
+    const seconds = timeRemaining % 60;
+    document.getElementById('timeDisplay').textContent =
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    updTimerClass();
+}
+
+// CONFIRM SUBMIT
+function confirmSubmit() {
+    const answered = Object.keys(userAnswers).length;
+    const unanswered = totalQuestions - answered;
+
+    const warning = unanswered > 0
+        ? `<br><strong style="color: #ef4444;">⚠️ You have ${unanswered} unanswered questions!</strong>`
+        : '';
+
+    document.getElementById('unansweredWarning').innerHTML = warning;
+    document.getElementById('confirmModal').classList.add('show');
+}
+
+function closeConfirm() {
+    document.getElementById('confirmModal').classList.remove('show');
+}
+
+// SUBMIT QUIZ
+function submitQuiz() {
+    clearInterval(timerInterval);
+    closeConfirm();
+
+    document.getElementById('quizArea').style.display = 'none';
+    document.getElementById('resultsScreen').style.display = 'block';
+
+    // Calculate score
+    let correct = 0;
+    let qNumber = 0;
+    const results = [];
+
+    quizData.forEach(section => {
+        section.questions.forEach(question => {
+            const userAnswer = userAnswers[qNumber];
+            const isCorrect = userAnswer === question.correct;
+            if (isCorrect) correct++;
+
+            results.push({
+                qNumber: qNumber + 1,
+                question: question.q,
+                options: question.options,
+                userAnswer: userAnswer,
+                correctAnswer: question.correct,
+                status: userAnswer === undefined ? 'unanswered' : (isCorrect ? 'correct' : 'wrong')
+            });
+
+            qNumber++;
+        });
+    });
+
+    const percentage = Math.round((correct / totalQuestions) * 100);
+
+    document.getElementById('scorePercentage').textContent = percentage + '%';
+    document.getElementById('scoreCorrect').textContent = correct;
+    document.getElementById('scoreTotal').textContent = totalQuestions;
+
+    // Score message
+    let message = '';
+    if (percentage >= 90) message = '🏆 ممتاز جدا! / Excellent! Outstanding work!';
+    else if (percentage >= 75) message = '🎯 جيد جدا! / Very good! Keep it up!';
+    else if (percentage >= 60) message = '💪 جيد! / Good! Review the wrong ones.';
+    else if (percentage >= 50) message = '📚 مقبول. / Pass. More practice needed.';
+    else message = '💡 تحتاج للمراجعة / Need to review the chapters again.';
+
+    document.getElementById('scoreMessage').textContent = message;
+
+    // Render review
+    renderReview(results);
+    window.scrollTo(0, 0);
+}
+
+// RENDER REVIEW
+function renderReview(results) {
+    const container = document.getElementById('reviewContainer');
+    container.innerHTML = results.map(r => `
+        <div class="review-question ${r.status}" data-status="${r.status}">
+            <div class="q-num">سؤال ${r.qNumber} ${r.status === 'correct' ? '✅' : r.status === 'wrong' ? '❌' : '⚠️'}</div>
+            <div class="q-text">${r.question}</div>
+            <div class="review-answer your-answer">
+                <strong>إجابتك / Your answer:</strong>
+                ${r.userAnswer === undefined ? '<em>لم تجب / Not answered</em>' : `<span class="${r.status === 'correct' ? 'correct-answer' : 'wrong-answer'}">${['أ', 'ب', 'ج', 'د'][r.userAnswer]}) ${r.options[r.userAnswer]}</span>`}
+            </div>
+            ${r.status !== 'correct' ? `
+                <div class="review-answer correct-answer">
+                    ✅ <strong>الإجابة الصحيحة / Correct answer:</strong>
+                    ${['أ', 'ب', 'ج', 'د'][r.correctAnswer]}) ${r.options[r.correctAnswer]}
+                </div>
+            ` : ''}
+        </div>
+    `).join('');
+}
+
+// FILTER REVIEW
+function filterReview(filter, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.review-question').forEach(q => {
+        if (filter === 'all') q.style.display = 'block';
+        else q.style.display = q.dataset.status === filter ? 'block' : 'none';
+    });
+}
+
+// RESTART
+function restartQuiz() {
+    if (!confirm('متأكد؟ Sure you want to restart? Your current results will be lost.')) return;
+
+    userAnswers = {};
+    timeRemaining = 3600;
+    document.getElementById('resultsScreen').style.display = 'none';
+    document.getElementById('welcomeScreen').style.display = 'block';
+    document.getElementById('answeredCount').textContent = '0';
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
